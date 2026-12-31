@@ -1,0 +1,820 @@
+<svg class="map-svg" id="mapSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of Port Meridian" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="p-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1" fill="var(--map-land-dot)" opacity=".22"/>
+      <circle cx="11" cy="12" r=".8" fill="var(--map-land-dot)" opacity=".18"/>
+    </pattern>
+    <pattern id="p-water" width="88" height="56" patternUnits="userSpaceOnUse">
+      <path d="M0 17q11-7 22 0t22 0 22 0 22 0M12 43q11-7 22 0t22 0 22 0" fill="none" stroke="var(--map-water-line)" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>
+    </pattern>
+    <pattern id="p-plaza" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="var(--map-plaza)"/>
+      <path d="M0 0h24v24" fill="none" stroke="var(--map-plaza-line)" stroke-width="1.2" opacity=".75"/>
+      <circle cx="12" cy="12" r="1.4" fill="var(--map-plaza-line)" opacity=".55"/>
+    </pattern>
+    <pattern id="p-park" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="7" r="1.2" fill="var(--map-park-edge)" opacity=".38"/>
+      <circle cx="18" cy="19" r="1" fill="var(--map-park-edge)" opacity=".32"/>
+    </pattern>
+    <pattern id="p-awning" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="7" height="14" fill="#f7ecd5"/>
+      <rect x="7" width="7" height="14" fill="#2f7e84"/>
+    </pattern>
+    <pattern id="p-fish" width="75" height="56" patternUnits="userSpaceOnUse">
+      <rect width="75" height="56" fill="var(--map-water)"/>
+      <path d="M0 17q11-7 22 0t22 0 22 0M12 43q11-7 22 0t22 0 22 0" fill="none" stroke="var(--map-water-line)" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>
+    </pattern>
+    <radialGradient id="g-lantern" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe08a" stop-opacity=".85"/>
+      <stop offset="55%" stop-color="#f2b441" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#f2b441" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-beam" cx="0%" cy="50%" r="100%">
+      <stop offset="0%" stop-color="#ffe38a" stop-opacity=".78"/>
+      <stop offset="100%" stop-color="#ffe38a" stop-opacity=".06"/>
+    </radialGradient>
+    <filter id="f-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0b2534" flood-opacity=".28"/>
+    </filter>
+    <filter id="f-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <g id="tree">
+      <ellipse cx="0" cy="16" rx="15" ry="4" fill="#0d2c3a" opacity=".16"/>
+      <rect x="-3" y="2" width="6" height="17" rx="2.5" fill="#7b563d" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <circle cx="-10" cy="1" r="11" fill="var(--map-tree2)" stroke="var(--map-tree-edge)" stroke-width="1.8"/>
+      <circle cx="10" cy="0" r="12" fill="var(--map-tree2)" stroke="var(--map-tree-edge)" stroke-width="1.8"/>
+      <circle cx="0" cy="-9" r="14" fill="var(--map-tree1)" stroke="var(--map-tree-edge)" stroke-width="1.8"/>
+      <path d="M-6 -12c2-3 6-4 9-2M4 2c3-2 7-2 9 1" fill="none" stroke="var(--map-tree3)" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <g id="tree-alt">
+      <ellipse cx="0" cy="16" rx="14" ry="4" fill="#0d2c3a" opacity=".16"/>
+      <rect x="-3" y="3" width="6" height="16" rx="2.5" fill="#7b563d" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <path d="M0 -24 L16 6 Q0 14 -16 6 Z" fill="var(--map-tree3)" stroke="var(--map-tree-edge)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M0 -24 L9 -3 H-9 Z" fill="var(--map-tree1)" opacity=".75"/>
+      <path d="M-10 4h20" stroke="var(--map-tree-edge)" stroke-width="1.6" opacity=".6"/>
+    </g>
+    <g id="house">
+      <ellipse cx="26" cy="45" rx="24" ry="4" fill="#0d2c3a" opacity=".16"/>
+      <rect x="5" y="21" width="42" height="23" rx="1.5" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2"/>
+      <path d="M0 23 L26 2 L52 23 Z" fill="var(--map-roof)" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M26 2v21" stroke="var(--map-roof-dark)" stroke-width="1.6" opacity=".65"/>
+      <rect x="35" y="3" width="6" height="14" rx="1" fill="var(--map-roof-dark)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <rect x="21" y="29" width="10" height="15" rx="1.5" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.5"/>
+      <circle cx="28.5" cy="37" r="1" fill="var(--map-window)"/>
+      <rect class="map-window" x="9" y="28" width="8" height="8" rx="1" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect class="map-window" x="37" y="28" width="8" height="8" rx="1" stroke="var(--map-ink)" stroke-width="1.4"/>
+    </g>
+    <g id="tallhouse">
+      <ellipse cx="25" cy="55" rx="23" ry="4" fill="#0d2c3a" opacity=".16"/>
+      <rect x="6" y="28" width="38" height="27" rx="1.5" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2"/>
+      <path d="M1 30 L25 5 L49 30 Z" fill="var(--map-roof)" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="33" y="6" width="6" height="15" rx="1" fill="var(--map-roof-dark)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <rect class="map-window" x="11" y="34" width="8" height="8" rx="1" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect class="map-window" x="31" y="34" width="8" height="8" rx="1" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="21" y="41" width="9" height="14" rx="1.5" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.5"/>
+      <path d="M2 32h46" stroke="var(--map-roof)" stroke-width="5" opacity=".55"/>
+    </g>
+    <g id="lamp">
+      <path d="M0 0v-18" stroke="#2b4150" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M0 -20q6-5 9 0" fill="none" stroke="#2b4150" stroke-width="2" stroke-linecap="round"/>
+      <circle class="map-window" cx="9" cy="-18" r="3" stroke="var(--map-ink)" stroke-width="1.2"/>
+    </g>
+  </defs>
+
+  <!-- TERRAIN -->
+  <g id="terrain">
+    <rect width="1000" height="1000" fill="var(--map-land)"/>
+    <rect width="1000" height="1000" fill="url(#p-dots)"/>
+
+    <!-- distant fields / soft land patches -->
+    <g opacity=".55">
+      <path d="M 305 150 C 380 132 460 146 548 120 C 560 176 548 220 530 272 C 450 300 380 280 318 304 C 300 254 296 204 305 150 Z" fill="var(--map-park-light)"/>
+      <path d="M 615 82 C 680 60 760 58 818 34 C 850 74 884 82 930 84 C 900 112 858 132 816 150 C 760 126 688 150 625 140 C 612 120 608 102 615 82 Z" fill="var(--map-park-light)" opacity=".55"/>
+    </g>
+
+    <!-- contour lines -->
+    <g fill="none" stroke="var(--map-contour)" stroke-width="1.6" opacity=".5">
+      <path d="M 700 234 C 680 156 716 78 806 58 C 886 42 968 78 990 152 C 1008 224 958 302 882 326 C 810 346 724 300 700 234 Z"/>
+      <path d="M 722 232 C 708 166 742 106 812 92 C 874 80 932 104 952 162 C 968 218 932 278 872 294 C 816 308 744 278 722 232 Z"/>
+      <path d="M 748 222 C 742 172 768 132 818 124 C 864 118 902 138 914 178 C 924 218 898 256 856 266 C 814 276 762 254 748 222 Z"/>
+      <path d="M 298 44 C 370 18 470 32 544 14 M 298 60 C 360 44 452 50 512 40"/>
+      <path d="M 596 236 C 590 290 604 334 632 350 M 612 590 C 634 650 626 718 654 760"/>
+      <path d="M 22 676 C 78 696 142 680 194 704 C 236 724 286 710 316 722 M 34 696 C 88 712 130 700 170 716"/>
+      <path d="M 900 330 C 880 360 884 388 864 414 M 930 344 C 916 368 922 392 908 414"/>
+    </g>
+
+    <!-- Alder Park -->
+    <g id="alder-park">
+      <path d="M 36 232 C 26 150 48 74 112 52 C 180 29 258 44 288 102 C 314 154 310 226 282 282 C 257 332 190 352 124 338 C 66 325 44 288 36 232 Z" fill="var(--map-park)" stroke="var(--map-park-edge)" stroke-width="2.4"/>
+      <path d="M 36 232 C 26 150 48 74 112 52 C 180 29 258 44 288 102 C 314 154 310 226 282 282 C 257 332 190 352 124 338 C 66 325 44 288 36 232 Z" fill="url(#p-park)"/>
+      <path d="M 230 92 C 272 116 292 162 286 214 C 276 254 254 280 228 298" fill="none" stroke="var(--map-park-light)" stroke-width="16" stroke-linecap="round" opacity=".65"/>
+      <!-- pond -->
+      <ellipse cx="234" cy="176" rx="37" ry="26" fill="var(--map-water)" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <ellipse cx="234" cy="174" rx="29" ry="18" fill="none" stroke="var(--map-water-line)" stroke-width="1.8" opacity=".6"/>
+      <path d="M 220 172q6-5 12 0t12 0" fill="none" stroke="var(--map-water-line)" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+      <circle cx="246" cy="182" r="4" fill="var(--map-park)" stroke="var(--map-tree-edge)" stroke-width="1.2"/>
+      <circle cx="222" cy="185" r="3.2" fill="var(--map-park)" stroke="var(--map-tree-edge)" stroke-width="1.2"/>
+      <!-- walking paths -->
+      <g fill="none" stroke="var(--map-road)" stroke-width="6" stroke-linecap="round" opacity=".92">
+        <path d="M 47 304 C 92 292 122 298 144 288"/>
+        <path d="M 62 116 C 86 142 100 174 118 194"/>
+        <path d="M 118 322 C 150 314 180 318 204 302 C 228 286 232 238 264 222"/>
+        <path d="M 270 168 C 286 152 300 130 312 112"/>
+      </g>
+      <!-- flower beds -->
+      <g>
+        <circle cx="70" cy="88" r="3" fill="#e2553d"/><circle cx="80" cy="82" r="2.4" fill="#f2b441"/><circle cx="90" cy="90" r="2.8" fill="#fff5df"/>
+        <circle cx="58" cy="276" r="2.6" fill="#e2553d"/><circle cx="66" cy="285" r="2.2" fill="#f2b441"/>
+        <circle cx="276" cy="260" r="2.6" fill="#fff5df"/><circle cx="266" cy="270" r="2.2" fill="#e2553d"/>
+      </g>
+    </g>
+
+    <!-- Meridian Bay -->
+    <g id="bay">
+      <path d="M 1000 338 C 966 356 934 376 920 420 C 904 468 910 534 890 592 C 874 638 864 686 871 734 C 877 776 842 808 798 828 C 754 848 704 842 644 826 C 592 812 542 802 492 814 C 434 827 382 820 332 802 C 282 786 242 780 194 794 C 146 808 94 802 0 790 L 0 1000 L 1000 1000 Z" fill="var(--map-water)"/>
+      <path d="M 1000 338 C 966 356 934 376 920 420 C 904 468 910 534 890 592 C 874 638 864 686 871 734 C 877 776 842 808 798 828 C 754 848 704 842 644 826 C 592 812 542 802 492 814 C 434 827 382 820 332 802 C 282 786 242 780 194 794 C 146 808 94 802 0 790 L 0 1000 L 1000 1000 Z" fill="url(#p-water)"/>
+      <!-- depth contours -->
+      <g fill="none" stroke="var(--map-water-line)" stroke-linecap="round" opacity=".35">
+        <path d="M 1000 380 C 962 400 944 420 932 460 C 918 506 922 550 902 606 C 888 648 884 688 892 730 C 896 768 858 796 812 818 C 760 842 708 826 648 810 C 592 796 544 788 492 800 C 436 812 384 804 334 786 C 284 770 244 766 196 780 C 146 794 94 788 0 776" stroke-width="2"/>
+        <path d="M 1000 540 C 956 590 958 666 930 730 C 902 794 850 844 790 862 M 690 850 C 610 830 500 840 414 858 C 330 876 240 844 152 866 C 90 880 40 872 0 862" stroke-width="2"/>
+        <path d="M 1000 688 C 960 730 940 790 896 842 M 860 900 C 780 944 640 942 520 920" stroke-width="2" opacity=".7"/>
+      </g>
+      <!-- coastline beach + edge -->
+      <path d="M 1000 338 C 966 356 934 376 920 420 C 904 468 910 534 890 592 C 874 638 864 686 871 734 C 877 776 842 808 798 828 C 754 848 704 842 644 826 C 592 812 542 802 492 814 C 434 827 382 820 332 802 C 282 786 242 780 194 794 C 146 808 94 802 0 790" fill="none" stroke="var(--map-sand)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 1000 338 C 966 356 934 376 920 420 C 904 468 910 534 890 592 C 874 638 864 686 871 734 C 877 776 842 808 798 828 C 754 848 704 842 644 826 C 592 812 542 802 492 814 C 434 827 382 820 332 802 C 282 786 242 780 194 794 C 146 808 94 802 0 790" fill="none" stroke="var(--map-water-line)" stroke-width="2.4"/>
+    </g>
+
+    <!-- Sable Run river -->
+    <g id="river" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 566 -12 C 578 84 642 146 630 240 C 618 330 566 380 592 456 C 616 520 688 532 692 602 C 696 688 720 762 754 842" stroke="var(--map-sand)" stroke-width="60"/>
+      <path d="M 566 -12 C 578 84 642 146 630 240 C 618 330 566 380 592 456 C 616 520 688 532 692 602 C 696 688 720 762 754 842" stroke="var(--map-water)" stroke-width="48"/>
+      <path d="M 566 -12 C 578 84 642 146 630 240 C 618 330 566 380 592 456 C 616 520 688 532 692 602 C 696 688 720 762 754 842" stroke="url(#p-water)" stroke-width="48"/>
+      <path d="M 566 -12 C 578 84 642 146 630 240 C 618 330 566 380 592 456 C 616 520 688 532 692 602 C 696 688 720 762 754 842" stroke="var(--map-water-line)" stroke-width="2" opacity=".55" transform="translate(-20 0)"/>
+      <path d="M 566 -12 C 578 84 642 146 630 240 C 618 330 566 380 592 456 C 616 520 688 532 692 602 C 696 688 720 762 754 842" stroke="var(--map-water-line)" stroke-width="2" opacity=".55" transform="translate(20 0)"/>
+    </g>
+  </g>
+
+  <!-- ROADS -->
+  <g id="roads" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- secondary lanes -->
+    <g stroke="var(--map-road-edge)" stroke-width="17">
+      <path d="M 360 26 C 362 126 332 228 348 326 C 354 366 372 396 392 416"/>
+      <path d="M 486 24 C 474 100 490 164 468 234 C 456 278 464 318 458 340"/>
+      <path d="M 115 414 C 122 450 128 476 144 500"/>
+      <path d="M 318 534 C 328 580 302 636 310 688 C 314 724 294 758 262 784"/>
+      <path d="M 748 380 C 760 420 760 470 760 520"/>
+      <path d="M 786 558 C 797 600 782 628 786 664 C 789 682 800 694 816 700"/>
+      <path d="M 245 790 C 195 794 140 786 92 796"/>
+      <path d="M 700 552 C 696 604 714 664 724 716 C 730 748 742 780 760 806"/>
+    </g>
+    <g stroke="var(--map-road)" stroke-width="10">
+      <path d="M 360 26 C 362 126 332 228 348 326 C 354 366 372 396 392 416"/>
+      <path d="M 486 24 C 474 100 490 164 468 234 C 456 278 464 318 458 340"/>
+      <path d="M 115 414 C 122 450 128 476 144 500"/>
+      <path d="M 318 534 C 328 580 302 636 310 688 C 314 724 294 758 262 784"/>
+      <path d="M 748 380 C 760 420 760 470 760 520"/>
+      <path d="M 786 558 C 797 600 782 628 786 664 C 789 682 800 694 816 700"/>
+      <path d="M 245 790 C 195 794 140 786 92 796"/>
+      <path d="M 700 552 C 696 604 714 664 724 716 C 730 748 742 780 760 806"/>
+    </g>
+    <!-- main roads -->
+    <g stroke="var(--map-road-edge)" stroke-width="33">
+      <path d="M -10 408 C 80 398 170 426 270 418 C 330 411 360 416 395 418 L 555 418 C 572 416 583 408 592 398"/>
+      <path d="M 592 398 C 640 392 690 382 725 350 C 760 318 766 258 808 216 C 850 174 905 135 1010 100"/>
+      <path d="M -10 540 C 70 524 140 498 210 506 C 280 514 318 532 354 510"/>
+      <path d="M 438 560 C 520 552 590 546 660 552 C 740 558 800 556 880 564 C 930 568 970 558 1010 552"/>
+      <path d="M 438 560 C 405 602 372 642 340 692 C 314 735 290 768 245 790"/>
+    </g>
+    <g stroke="var(--map-road)" stroke-width="24">
+      <path d="M -10 408 C 80 398 170 426 270 418 C 330 411 360 416 395 418 L 555 418 C 572 416 583 408 592 398"/>
+      <path d="M 592 398 C 640 392 690 382 725 350 C 760 318 766 258 808 216 C 850 174 905 135 1010 100"/>
+      <path d="M -10 540 C 70 524 140 498 210 506 C 280 514 318 532 354 510"/>
+      <path d="M 438 560 C 520 552 590 546 660 552 C 740 558 800 556 880 564 C 930 568 970 558 1010 552"/>
+      <path d="M 438 560 C 405 602 372 642 340 692 C 314 735 290 768 245 790"/>
+    </g>
+    <g stroke="var(--map-road-mark)" stroke-width="1.4" stroke-dasharray="10 12" opacity=".55">
+      <path d="M 592 398 C 640 392 690 382 725 350 C 760 318 766 258 808 216 C 850 174 905 135 1010 100"/>
+      <path d="M 438 560 C 520 552 590 546 660 552 C 740 558 800 556 880 564 C 930 568 970 558 1010 552"/>
+    </g>
+
+    <!-- tram rails on King's Road east -->
+    <g stroke="#243746" stroke-width="2" opacity=".55">
+      <path d="M 700 552 C 760 558 820 557 880 564 C 930 569 970 560 1006 554"/>
+      <path d="M 700 560 C 760 566 820 565 880 572 C 930 577 970 568 1006 562"/>
+    </g>
+    <g stroke="var(--map-road-edge)" stroke-width="3" opacity=".8">
+      <path d="M 712 552v8M 732 553v8M 792 556v8M 812 556v8M 832 557v8M 852 559v8M 872 561v8M 892 563v8M 912 565v8M 932 566v8M 952 564v8M 972 561v8M 992 557v8"/>
+    </g>
+
+    <!-- bridges -->
+    <g id="bridge-east" transform="rotate(-5 592 399)">
+      <rect x="552" y="378" width="80" height="42" rx="7" fill="var(--map-road)" stroke="var(--map-ink)" stroke-width="2.6"/>
+      <path d="M 558 387h68M 558 411h68" stroke="var(--map-roof)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 568 380v38M 580 380v38M 592 380v38M 604 380v38M 616 380v38" stroke="var(--map-ink)" stroke-width="1.2" opacity=".28"/>
+    </g>
+    <g id="bridge-kings">
+      <rect x="640" y="527" width="68" height="50" rx="7" fill="var(--map-road)" stroke="var(--map-ink)" stroke-width="2.6"/>
+      <path d="M 644 536h60M 644 568h60" stroke="var(--map-roof)" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 650 530v44M 658 530v44M 666 530v44M 674 530v44M 682 530v44M 690 530v44M 698 530v44" stroke="var(--map-ink)" stroke-width="1.2" opacity=".26"/>
+      <path d="M 640 552h68" stroke="var(--map-water-line)" stroke-width="1.4" opacity="0"/>
+    </g>
+  </g>
+
+  <!-- PLAZA -->
+  <g id="plaza">
+    <rect x="350" y="424" width="205" height="130" rx="17" fill="url(#p-plaza)" stroke="var(--map-road-edge)" stroke-width="2.4"/>
+    <rect x="357" y="431" width="191" height="116" rx="12" fill="none" stroke="var(--map-plaza-line)" stroke-width="1.4" opacity=".75"/>
+    <g fill="var(--map-tree1)" stroke="var(--map-tree-edge)" stroke-width="1.4">
+      <circle cx="373" cy="444" r="8"/><circle cx="533" cy="444" r="8"/><circle cx="373" cy="534" r="8"/><circle cx="533" cy="534" r="8"/>
+    </g>
+  </g>
+
+  <!-- BUILDINGS -->
+  <g id="buildings">
+    <!-- Town Hall -->
+    <g id="town-hall" filter="url(#f-soft)">
+      <ellipse cx="455" cy="405" rx="72" ry="7" fill="#0d2c3a" opacity=".2"/>
+      <rect x="384" y="396" width="142" height="10" rx="2.5" fill="#d9cab0" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="392" y="391" width="126" height="7" rx="2" fill="#e7d8bd" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <rect x="396" y="355" width="118" height="38" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <rect x="430" y="370" width="22" height="22" rx="2" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <g fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.4">
+        <rect x="403" y="361" width="6" height="31" rx="1.5"/>
+        <rect x="417" y="361" width="6" height="31" rx="1.5"/>
+        <rect x="459" y="361" width="6" height="31" rx="1.5"/>
+        <rect x="473" y="361" width="6" height="31" rx="1.5"/>
+        <rect x="487" y="361" width="6" height="31" rx="1.5"/>
+      </g>
+      <path d="M 388 357 L 455 328 L 522 357 Z" fill="var(--map-tree1)" stroke="var(--map-ink)" stroke-width="2.4" stroke-linejoin="round" style="--map-tree1:#3f7a86"/>
+      <circle cx="455" cy="346" r="7" fill="var(--gold)" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 455 341.5l1.5 3.1 3.4.5-2.5 2.4.6 3.4-3-1.6-3 1.6.6-3.4-2.5-2.4 3.4-.5z" fill="var(--map-ink)"/>
+      <path d="M 455 328V307" stroke="var(--map-ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 456 308 L 478 314 L 456 321 Z" fill="var(--coral)" stroke="var(--map-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="455" y="418" text-anchor="middle" font-size="7.5" font-weight="900" letter-spacing=".16em" fill="var(--map-ink)" opacity=".68">TOWN HALL</text>
+    </g>
+
+    <!-- Bakery on Butter Lane -->
+    <g id="bakery" filter="url(#f-soft)">
+      <ellipse cx="263" cy="588" rx="32" ry="5" fill="#0d2c3a" opacity=".18"/>
+      <path d="M 272 534c-3-8 5-10 2-18M 282 535c2-6-3-9 0-14" fill="none" stroke="#fbf3e4" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+      <rect x="234" y="552" width="60" height="34" rx="1.5" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 230 554 L 264 532 L 298 554 Z" fill="var(--map-roof)" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="276" y="533" width="7" height="16" fill="var(--map-roof-dark)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <rect x="238" y="558" width="52" height="11" fill="url(#p-awning)" stroke="var(--map-ink)" stroke-width="1.5"/>
+      <rect class="map-window" x="242" y="572" width="21" height="10" rx="1.5" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <path d="M 246 578h4M 252 576h4M 258 578h3" stroke="#b56832" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="270" y="571" width="12" height="15" rx="1.5" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="240" y="536.5" width="48" height="10.5" rx="2" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <text x="264" y="544.2" text-anchor="middle" font-size="7" font-weight="900" letter-spacing=".13em" fill="var(--map-ink)">BAKERY</text>
+    </g>
+
+    <!-- Old Harbor piers and fish market -->
+    <g id="harbor">
+      <g fill="#c99c6a" stroke="var(--map-ink)" stroke-width="1.8">
+        <rect x="74" y="790" width="22" height="70" rx="2"/>
+        <rect x="142" y="788" width="26" height="84" rx="2"/>
+        <rect x="220" y="790" width="22" height="62" rx="2"/>
+      </g>
+      <g stroke="var(--map-ink)" stroke-width="1.1" opacity=".38">
+        <path d="M 74 802h22M 74 814h22M 74 826h22M 74 838h22M 74 850h22M 142 800h26M 142 812h26M 142 824h26M 142 836h26M 142 848h26M 142 860h26M 220 802h22M 220 814h22M 220 826h22M 220 838h22"/>
+      </g>
+      <g fill="#8d6b4c" stroke="var(--map-ink)" stroke-width="1.4">
+        <circle cx="76" cy="796" r="3"/><circle cx="94" cy="796" r="3"/><circle cx="144" cy="795" r="3"/><circle cx="166" cy="795" r="3"/><circle cx="222" cy="796" r="3"/><circle cx="240" cy="796" r="3"/>
+        <circle cx="96" cy="856" r="3"/><circle cx="240" cy="848" r="3"/><circle cx="168" cy="868" r="3"/>
+      </g>
+      <!-- fish market -->
+      <g id="fish-market" filter="url(#f-soft)">
+        <ellipse cx="185" cy="771" rx="68" ry="6" fill="#0d2c3a" opacity=".2"/>
+        <rect x="118" y="738" width="134" height="32" rx="2" fill="#f3e4c8" stroke="var(--map-ink)" stroke-width="2.2"/>
+        <rect x="127" y="744" width="116" height="18" rx="2" fill="#32566a" stroke="var(--map-ink)" stroke-width="1.5"/>
+        <g fill="#b8dce2" stroke="var(--map-ink)" stroke-width="1.1">
+          <path d="M 139 751q6-5 12 0t12 0q-6 5-12 0t-12 0z"/>
+          <path d="M 183 755q7-5 14 0t-12 0z"/>
+          <path d="M 219 750q6-5 12 0t12 0q-6 5-12 0t-12 0z"/>
+        </g>
+        <g fill="#f0a14a" stroke="var(--map-ink)" stroke-width="1.1">
+          <ellipse cx="164" cy="753" rx="6" ry="3.5"/><ellipse cx="207" cy="756" rx="6" ry="3.5"/>
+        </g>
+        <rect x="112" y="726" width="146" height="14" fill="url(#p-awning)" stroke="var(--map-ink)" stroke-width="2"/>
+        <path d="M112 740v5l9.2-5 9.2 5 9.2-5 9.2 5 9.2-5 9.2 5 9.2-5 9.2 5 9.2-5 9.2 5 9.2-5 9.2 5 9.2-5 9.2 5 9.2-5 9.2 5 9.2-5z" fill="#f7ecd5" stroke="var(--map-ink)" stroke-width="1.2"/>
+        <rect x="113" y="716" width="62" height="13" rx="2" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.4"/>
+        <text x="144" y="724.6" text-anchor="middle" font-size="6.7" font-weight="900" letter-spacing=".08em" fill="var(--map-ink)">FISH MARKET</text>
+        <rect x="122" y="762" width="126" height="7" fill="#c99c6a" stroke="var(--map-ink)" stroke-width="1.6"/>
+      </g>
+    </g>
+
+    <!-- Rail station -->
+    <g id="station" filter="url(#f-soft)">
+      <ellipse cx="824" cy="740" rx="40" ry="6" fill="#0d2c3a" opacity=".2"/>
+      <rect x="792" y="732" width="66" height="4" fill="#f5e7cd" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <rect x="794" y="696" width="60" height="36" rx="1.5" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 785 697 L 824 672 L 863 697 Z" fill="#496b81" stroke="var(--map-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="824" cy="690" r="5.5" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <path d="M 824 687v3l2.5 1.5" fill="none" stroke="var(--map-ink)" stroke-width="1.3" stroke-linecap="round"/>
+      <rect class="map-window" x="800" y="703" width="9" height="9" rx="1" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <rect class="map-window" x="812" y="703" width="9" height="9" rx="1" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <rect x="829" y="701" width="13" height="22" rx="1.5" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="826" y="723" width="42" height="10" rx="2" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <text x="847" y="730.5" text-anchor="middle" font-size="6.5" font-weight="900" letter-spacing=".15em" fill="var(--map-ink)">STATION</text>
+    </g>
+
+    <!-- Tinker's Row little cart -->
+    <g id="market-cart" filter="url(#f-soft)">
+      <rect x="778" y="465" width="34" height="20" rx="2" fill="#f3e4c8" stroke="var(--map-ink)" stroke-width="2"/>
+      <path d="M 774 466 L 795 452 L 816 466 Z" fill="#e2553d" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="784" cy="487" r="4.5" fill="#3a4a54" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <circle cx="806" cy="487" r="4.5" fill="#3a4a54" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <circle cx="786" cy="472" r="3" fill="#f2b441"/><circle cx="795" cy="472" r="3" fill="#6f9c6f"/><circle cx="804" cy="472" r="3" fill="#e2553d"/>
+    </g>
+
+    <!-- decorative boats -->
+    <g id="boat-sail">
+      <path d="M 100 906q10 6 22 3M 126 914q12 5 24 0M 152 907q8 3 15 0" fill="none" stroke="#f4fbf8" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+      <path d="M 106 900 Q 127 912 148 900 L 141 911 H 114 Z" fill="#9a6146" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 127 900V862" stroke="var(--map-ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 130 864 L 150 894 H 130 Z" fill="#fff8e8" stroke="var(--map-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 124 872 L 104 894 H 124 Z" fill="#f2b441" stroke="var(--map-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <g id="boat-fish">
+      <path d="M 282 886q12 7 26 2M 318 888q11 5 22 1" fill="none" stroke="#f4fbf8" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+      <path d="M 288 872 Q 310 886 338 874 L 331 886 H 298 Z" fill="#f3e4c8" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 288 872L 291 862H 303L 306 874" fill="#e2553d" stroke="var(--map-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+      <rect x="311" y="864" width="14" height="10" rx="1.5" fill="#fff8e8" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <path d="M 320 864V850" stroke="var(--map-ink)" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="boat-sail2">
+      <path d="M 884 806q10 6 21 2M 908 811q8 4 17 0" fill="none" stroke="#f4fbf8" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+      <path d="M 880 798 Q 898 809 918 798 L 911 808 H 887 Z" fill="#3f7a86" stroke="var(--map-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M 899 798V768" stroke="var(--map-ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 902 770 L 918 794 H 902 Z" fill="#fff8e8" stroke="var(--map-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M 896 776 L 880 794 H 896 Z" fill="#e2553d" stroke="var(--map-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Neighbourhood houses -->
+    <g id="houses">
+      <!-- north quarter -->
+      <use href="#house" transform="translate(386 74) scale(.86)" style="--map-roof:#c86a50;--map-roof-dark:#a4503d"/>
+      <use href="#house" transform="translate(510 54) scale(.80)" style="--map-roof:#3f7a86;--map-roof-dark:#2f5c68"/>
+      <use href="#house" transform="translate(398 145) scale(.72)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <use href="#house" transform="translate(524 146) scale(.80)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <use href="#house" transform="translate(388 226) scale(.76)" style="--map-roof:#3f7a86;--map-roof-dark:#2f5c68"/>
+      <use href="#house" transform="translate(512 238) scale(.74)" style="--map-roof:#c86a50;--map-roof-dark:#a4503d"/>
+      <use href="#house" transform="translate(392 298) scale(.64)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <use href="#house" transform="translate(514 310) scale(.64)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <!-- between Quill Street and Butter Lane -->
+      <use href="#house" transform="translate(40 464) scale(.62)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <use href="#house" transform="translate(88 462) scale(.58)" style="--map-roof:#3f7a86;--map-roof-dark:#2f5c68"/>
+      <use href="#house" transform="translate(176 454) scale(.70)" style="--map-roof:#c86a50;--map-roof-dark:#a4503d"/>
+      <use href="#house" transform="translate(244 458) scale(.70)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <use href="#house" transform="translate(306 472) scale(.60)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <!-- south of Butter Lane -->
+      <use href="#house" transform="translate(48 604) scale(.72)" style="--map-roof:#c86a50;--map-roof-dark:#a4503d"/>
+      <use href="#house" transform="translate(116 592) scale(.70)" style="--map-roof:#3f7a86;--map-roof-dark:#2f5c68"/>
+      <use href="#house" transform="translate(186 604) scale(.64)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <use href="#house" transform="translate(346 586) scale(.62)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <use href="#house" transform="translate(50 676) scale(.74)" style="--map-roof:#c86a50;--map-roof-dark:#a4503d"/>
+      <use href="#house" transform="translate(120 668) scale(.68)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <use href="#house" transform="translate(192 676) scale(.64)" style="--map-roof:#3f7a86;--map-roof-dark:#2f5c68"/>
+      <use href="#house" transform="translate(266 680) scale(.62)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <!-- Lantern Hill -->
+      <use href="#house" transform="translate(858 98) scale(.60)" style="--map-roof:#c86a50;--map-roof-dark:#a4503d"/>
+      <use href="#house" transform="translate(736 258) scale(.62)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <use href="#house" transform="translate(846 326) scale(.64)" style="--map-roof:#d6a23f;--map-roof-dark:#b2822c"/>
+      <use href="#house" transform="translate(878 362) scale(.58)" style="--map-roof:#3f7a86;--map-roof-dark:#2f5c68"/>
+      <!-- near the station -->
+      <use href="#house" transform="translate(808 616) scale(.56)" style="--map-roof:#607c92;--map-roof-dark:#486176"/>
+      <!-- old harbor warehouse -->
+      <use href="#tallhouse" transform="translate(28 724) scale(.74)" style="--map-roof:#8d6c59;--map-roof-dark:#705446;--map-wall:#e9d8bb"/>
+    </g>
+  </g>
+
+  <!-- TREES -->
+  <g id="trees">
+    <g id="alder-trees">
+      <use href="#tree" transform="translate(62 130) scale(.82)"/>
+      <use href="#tree" transform="translate(84 212) scale(.88)"/>
+      <use href="#tree-alt" transform="translate(58 320) scale(.8)"/>
+      <use href="#tree" transform="translate(198 86) scale(.76)"/>
+      <use href="#tree-alt" transform="translate(274 94) scale(.82)"/>
+      <use href="#tree" transform="translate(278 212) scale(.76)"/>
+      <use href="#tree" transform="translate(262 302) scale(.8)"/>
+      <use href="#tree-alt" transform="translate(212 332) scale(.62)"/>
+      <use href="#tree" transform="translate(112 358) scale(.62)"/>
+    </g>
+    <g id="city-trees">
+      <use href="#tree" transform="translate(328 110) scale(.68)"/>
+      <use href="#tree-alt" transform="translate(332 372) scale(.62)"/>
+      <use href="#tree" transform="translate(24 574) scale(.62)"/>
+      <use href="#tree" transform="translate(94 744) scale(.5)"/>
+      <use href="#tree-alt" transform="translate(276 614) scale(.5)"/>
+      <use href="#tree" transform="translate(382 752) scale(.58)"/>
+      <use href="#tree-alt" transform="translate(622 690) scale(.55)"/>
+      <use href="#tree" transform="translate(586 748) scale(.6)"/>
+      <use href="#tree-alt" transform="translate(728 503) scale(.5)"/>
+      <use href="#tree" transform="translate(750 104) scale(.7)"/>
+      <use href="#tree-alt" transform="translate(702 170) scale(.64)"/>
+      <use href="#tree" transform="translate(952 244) scale(.6)"/>
+      <use href="#tree-alt" transform="translate(710 304) scale(.6)"/>
+      <use href="#tree" transform="translate(968 322) scale(.55)"/>
+      <use href="#tree-alt" transform="translate(630 70) scale(.55)"/>
+    </g>
+    <g id="hedges" fill="var(--map-park-edge)" stroke="var(--map-tree-edge)" stroke-width="1.4" opacity=".9">
+      <path d="M 352 458h16v22h-16zM 538 458h16v22h-16z" opacity="0"/>
+      <ellipse cx="364" cy="446" rx="8" ry="6"/>
+      <ellipse cx="542" cy="446" rx="8" ry="6"/>
+      <ellipse cx="364" cy="533" rx="8" ry="6"/>
+      <ellipse cx="542" cy="533" rx="8" ry="6"/>
+    </g>
+    <g id="street-lamps">
+      <use href="#lamp" transform="translate(398 540)"/>
+      <use href="#lamp" transform="translate(510 540) scale(-1 1)"/>
+      <use href="#lamp" transform="translate(230 420)"/>
+      <use href="#lamp" transform="translate(580 576)"/>
+      <use href="#lamp" transform="translate(748 640)"/>
+      <use href="#lamp" transform="translate(844 560)"/>
+      <use href="#lamp" transform="translate(246 762)"/>
+    </g>
+  </g>
+
+  <!-- PERIOD TINT -->
+  <rect class="period-warm" width="1000" height="1000"/>
+  <rect class="period-shadow" width="1000" height="1000"/>
+
+  <!-- LABELS -->
+  <g id="labels">
+    <!-- district & street names -->
+    <text class="district" x="62" y="74" font-size="14">ALDER PARK</text>
+    <text class="district" x="958" y="78" font-size="13.5" text-anchor="end">LANTERN HILL</text>
+    <text x="958" y="92" text-anchor="end" font-size="8" font-weight="800" letter-spacing=".12em" fill="var(--map-ink)" opacity=".6">▲ 214 M</text>
+    <text class="district" x="452" y="447" font-size="10.5" text-anchor="middle">CROWN SQUARE</text>
+    <text class="district" x="806" y="420" font-size="11" text-anchor="middle">TINKER'S ROW</text>
+    <text class="district" x="98" y="708" font-size="10.5">OLD HARBOR</text>
+    <text class="street-label" x="48" y="392" font-size="9" transform="rotate(-4 48 392)">QUILL STREET</text>
+    <text class="street-label" x="48" y="542" font-size="9" transform="rotate(-14 70 535)">BUTTER LANE</text>
+    <text class="street-label" x="605" y="557" font-size="8.5" text-anchor="middle">KING'S ROAD</text>
+    <text class="street-label" x="878" y="138" font-size="9" text-anchor="middle" transform="rotate(-25 878 138)">HILL ROAD</text>
+    <text class="water-label" x="608" y="300" font-size="9.5" text-anchor="middle" transform="rotate(72 608 300)" opacity=".82">SABLE RUN</text>
+    <text class="water-label" x="652" y="944" font-size="15" text-anchor="middle">MERIDIAN BAY</text>
+    <text class="water-label" x="222" y="862" font-size="10.5" text-anchor="middle" opacity=".75">OUTER HARBOR</text>
+
+    <!-- survey cartouche -->
+    <g transform="translate(30 936)">
+      <rect width="226" height="40" rx="4" fill="var(--map-paper)" fill-opacity=".93" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <rect x="4" y="4" width="218" height="32" rx="2" fill="none" stroke="var(--map-ink)" stroke-width=".9" opacity=".55"/>
+      <text x="14" y="22" font-family="'Bitstream Charter', Georgia, serif" font-size="15.5" font-weight="700" letter-spacing=".08em" fill="var(--map-ink)">PORT MERIDIAN</text>
+      <text x="14.5" y="31.5" font-size="6" font-weight="800" letter-spacing=".16em" fill="var(--map-ink)" opacity=".72">SURVEY No. 42 · DETAIL OFFICE · 1:12,000</text>
+      <path d="M 172 28h40M 172 24v8M 186 25v6M 198 25v6M 212 24v8" stroke="var(--map-ink)" stroke-width="1.2" opacity=".75"/>
+    </g>
+
+    <!-- compass rose -->
+    <g transform="translate(916 902)">
+      <circle r="47" fill="var(--map-paper)" fill-opacity=".88" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <circle r="39" fill="none" stroke="var(--map-ink)" stroke-width="1" stroke-dasharray="2 5" opacity=".65"/>
+      <g stroke="var(--map-ink)" stroke-width="1.5" opacity=".7">
+        <path d="M 0 -44V-38M 0 44V38M -44 0h6M 44 0h-6M -31 -31l4 4M 31 -31l-4 4M -31 31l4-4M 31 31l-4-4"/>
+      </g>
+      <path d="M 0 -35 L 9 -8 L 34 0 L 9 8 L 0 35 L -9 8 L -34 0 L -9 -8 Z" fill="var(--map-ink)" opacity=".12"/>
+      <path d="M 0 -36 L 8 -7 L 0 0 Z" fill="#e2553d" stroke="var(--map-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M 0 -36 L -8 -7 L 0 0 Z" fill="var(--map-paper)" stroke="var(--map-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M 36 0 L 7 8 L 0 0 Z" fill="var(--map-ink)" opacity=".65"/>
+      <path d="M 36 0 L 7 -8 L 0 0 Z" fill="var(--map-paper)" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <path d="M 0 36 L -8 7 L 0 0 Z" fill="var(--map-ink)" opacity=".65"/>
+      <path d="M 0 36 L 8 7 L 0 0 Z" fill="var(--map-paper)" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <path d="M -36 0 L -7 8 L 0 0 Z" fill="var(--map-ink)" opacity=".65"/>
+      <path d="M -36 0 L -7 -8 L 0 0 Z" fill="var(--map-paper)" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <circle r="4.5" fill="var(--map-paper)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <text x="0" y="-53" text-anchor="middle" font-size="11" font-weight="900" fill="var(--map-ink)">N</text>
+    </g>
+  </g>
+
+  <!-- ODD DETAILS -->
+  <g id="details">
+    <!-- ============ DAWN EDITION ============ -->
+
+    <!-- fountain fish -->
+    <g class="detail" data-detail="fountain" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="460" cy="507" r="49"/>
+      <ellipse cx="460" cy="544" rx="45" ry="7" fill="#0d2c3a" opacity=".17"/>
+      <ellipse cx="460" cy="528" rx="42" ry="18" fill="#d9cab0" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <ellipse cx="460" cy="524" rx="35" ry="12.5" fill="var(--map-water)" stroke="var(--map-ink)" stroke-width="1.7"/>
+      <ellipse cx="452" cy="522" rx="17" ry="4" fill="none" stroke="#eefaf5" stroke-width="1.8" opacity=".75"/>
+      <rect x="454" y="491" width="12" height="34" rx="4" fill="#eadbc0" stroke="var(--map-ink)" stroke-width="2"/>
+      <ellipse cx="460" cy="492" rx="22" ry="6.5" fill="#e3d3b7" stroke="var(--map-ink)" stroke-width="2"/>
+      <ellipse cx="460" cy="490" rx="17" ry="4" fill="var(--map-water)" stroke="var(--map-ink)" stroke-width="1.2"/>
+      <path d="M 460 484 C 454 476 466 470 459 461 C 456 457 460 452 463 448" fill="none" stroke="#e9faf6" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M 452 447q-5-5-2-10M 472 456q5-4 3-10" fill="none" stroke="#e9faf6" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(489 480) rotate(-24)">
+        <path d="M -8 1 L -21 -7 L -17 1 L -21 8 Z" fill="#f08a3a" stroke="var(--map-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="0" rx="13" ry="6.6" fill="#f08a3a" stroke="var(--map-ink)" stroke-width="1.9"/>
+        <path d="M -1 -6 Q 3 -13 8 -6 Z" fill="#f6b35e" stroke="var(--map-ink)" stroke-width="1.3" stroke-linejoin="round"/>
+        <circle cx="6.5" cy="-1.7" r="1.5" fill="var(--map-ink)"/>
+        <path d="M 2.5 -5 Q 5 -1 2.5 4" fill="none" stroke="var(--map-ink)" stroke-width="1.2"/>
+      </g>
+      <g fill="#e9faf6">
+        <circle cx="479" cy="497" r="2.3"/><circle cx="492" cy="501" r="1.8"/><circle cx="500" cy="469" r="2"/><circle cx="474" cy="462" r="1.6"/>
+      </g>
+    </g>
+
+    <!-- clock tower thirteenth hour -->
+    <g class="detail" data-detail="clock" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="800" cy="138" r="54"/>
+      <ellipse cx="800" cy="193" rx="36" ry="6" fill="#0d2c3a" opacity=".2"/>
+      <rect x="776" y="146" width="48" height="47" rx="2" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2.4"/>
+      <path d="M 788 193 V 178 A 12 12 0 0 1 812 178 V 193 Z" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 800 171V192" stroke="var(--map-ink)" stroke-width="1.2" opacity=".5"/>
+      <rect class="map-window" x="780" y="157" width="7" height="10" rx="1" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect class="map-window" x="813" y="157" width="7" height="10" rx="1" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="773" y="144" width="54" height="6" rx="2" fill="var(--map-roof-dark)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <path d="M 770 146 L 800 78 L 830 146 Z" fill="#3f7a86" stroke="var(--map-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 800 80V68" stroke="var(--map-ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="800" cy="67" r="3.2" fill="var(--gold)" stroke="var(--map-ink)" stroke-width="1.5"/>
+      <circle cx="800" cy="124" r="24" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="3"/>
+      <circle cx="800" cy="124" r="20" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+      <g stroke="var(--map-ink)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M 818 124h3M 779 124h3M 800 143v3M 811 135l2 2M 789 135l-2 2M 811 113l2-2M 789 113l2-2"/>
+      </g>
+      <text x="800" y="113" text-anchor="middle" font-size="8.6" font-weight="900" letter-spacing="-.02em" fill="#c4402b">XIII</text>
+      <g stroke-linecap="round">
+        <path d="M 800 124 L 800 139" stroke="var(--map-ink)" stroke-width="3"/>
+        <path d="M 800 124 L 812 118" stroke="var(--map-ink)" stroke-width="3.4"/>
+      </g>
+      <circle cx="800" cy="124" r="3" fill="var(--coral)" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <text x="800" y="203" text-anchor="middle" font-size="7.2" font-weight="900" letter-spacing=".14em" fill="var(--map-ink)" opacity=".7">CLOCK TOWER</text>
+    </g>
+
+    <!-- gull with fish -->
+    <g class="detail" data-detail="gull" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="205" cy="705" r="49"/>
+      <g class="sea-gull">
+        <path d="M 198 705 C 184 697 174 684 176 667 C 190 674 202 688 207 700 Z" fill="#fdfaf2" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 185 680l4 10M 192 686l4 9" stroke="#b9c4c4" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 208 700 C 218 686 232 677 247 678 C 241 693 228 704 212 709 Z" fill="#f3f0e8" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 226 686l-6 9M 234 682l-6 9" stroke="#b9c4c4" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 187 712 L 175 725 L 190 720 L 198 725 L 199 711 Z" fill="#f3f0e8" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="204" cy="707" rx="18" ry="10" transform="rotate(-16 204 707)" fill="#fffdf6" stroke="var(--map-ink)" stroke-width="2.2"/>
+        <circle cx="222" cy="695" r="8.5" fill="#fffdf6" stroke="var(--map-ink)" stroke-width="2.2"/>
+        <circle cx="225" cy="693.5" r="1.6" fill="var(--map-ink)"/>
+        <path d="M 229 695 L 246 699.5 L 229 703 Z" fill="#f2a13c" stroke="var(--map-ink)" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M 239 702 L 233 694 L 239 698 L 245 694 Z" fill="#9fd0df" stroke="var(--map-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <ellipse cx="239" cy="713" rx="6.3" ry="11" fill="#9fd0df" stroke="var(--map-ink)" stroke-width="1.8"/>
+        <circle cx="241.3" cy="709" r="1.15" fill="var(--map-ink)"/>
+        <path d="M 234 710q3 2 4 5" fill="none" stroke="var(--map-ink)" stroke-width="1.1" opacity=".65"/>
+        <path d="M 236 705q3-2 6 0" fill="none" stroke="#e9faf6" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+      </g>
+    </g>
+
+    <!-- tram goose conductor -->
+    <g class="detail" data-detail="tram" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="760" cy="553" r="45"/>
+      <ellipse cx="758" cy="570" rx="38" ry="5" fill="#0d2c3a" opacity=".2"/>
+      <path d="M 758 531 L 752 521 L 768 514 L 762 530" fill="none" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 764 512l3-5M 769 517l5-2M 757 509l-1-5" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="730" y="528" width="58" height="8" rx="3.5" fill="#f5e7cd" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="724" y="533" width="72" height="29" rx="8" fill="#e2553d" stroke="var(--map-ink)" stroke-width="2.3"/>
+      <rect x="728" y="556.5" width="64" height="3.2" rx="1.6" fill="#f2b441"/>
+      <rect x="728" y="539" width="20" height="14" rx="2" fill="#c9edf0" stroke="var(--map-ink)" stroke-width="1.5"/>
+      <!-- goose conductor -->
+      <path d="M 740 552 C 739 549 738 547 738 545" fill="none" stroke="#fffdf5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 740 552 C 739 549 738 547 738 545" fill="none" stroke="var(--map-ink)" stroke-width="1" stroke-linecap="round" opacity=".45" transform="translate(2.5 0)"/>
+      <circle cx="738" cy="544" r="4.3" fill="#fffdf5" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <path d="M 733.6 543.2 L 729.4 544.6 L 733.7 546 Z" fill="#f0a13a" stroke="var(--map-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <circle cx="736.8" cy="543" r="1" fill="var(--map-ink)"/>
+      <path d="M 733.8 540.6 L 738 535.4 L 742.2 540.6 Z" fill="#18394b" stroke="var(--map-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M 732.5 540.8 H 743.2" stroke="var(--map-ink)" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M 735.7 538.3 H 740.3" stroke="var(--gold)" stroke-width="1.6"/>
+      <rect x="752" y="540" width="12" height="10.5" rx="1.5" fill="#c9edf0" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="768" y="540" width="12" height="10.5" rx="1.5" fill="#c9edf0" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="784" y="540" width="6" height="10.5" rx="1.2" fill="#c9edf0" stroke="var(--map-ink)" stroke-width="1.3"/>
+      <rect x="757" y="552.5" width="16" height="8.5" rx="1.5" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.1"/>
+      <text x="765" y="559.2" text-anchor="middle" font-size="6.4" font-weight="900" fill="var(--map-ink)">7</text>
+      <circle cx="752" cy="562" r="1.8" fill="#ffd166" stroke="var(--map-ink)" stroke-width="1"/>
+      <circle cx="740" cy="563.5" r="5" fill="#263b48" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <circle cx="740" cy="563.5" r="2" fill="#d8cab2"/>
+      <circle cx="780" cy="563.5" r="5" fill="#263b48" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <circle cx="780" cy="563.5" r="2" fill="#d8cab2"/>
+      <circle cx="723.5" cy="552" r="2.6" fill="#ffe38a" stroke="var(--map-ink)" stroke-width="1.4"/>
+    </g>
+
+    <!-- ============ DUSK EDITION ============ -->
+
+    <!-- upside-down bookshop sign -->
+    <g class="detail" data-detail="sign" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="288" cy="428" r="48"/>
+      <ellipse cx="288" cy="473" rx="32" ry="5" fill="#0d2c3a" opacity=".17"/>
+      <path d="M 262 442V394M 314 442V394" stroke="var(--map-ink)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M 255 394H 321" stroke="var(--map-ink)" stroke-width="3" stroke-linecap="round"/>
+      <rect x="260" y="442" width="56" height="28" rx="1.5" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 255 444 L 288 422 L 321 444 Z" fill="#3f7a86" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="265" y="450" width="22" height="13" rx="1.2" class="map-window" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <path d="M 271 450v13M 279 450v13M 265 456h22" stroke="var(--map-ink)" stroke-width=".9" opacity=".5"/>
+      <rect x="295" y="449" width="13" height="21" rx="1.5" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.5"/>
+      <circle cx="304.8" cy="460" r="1.2" fill="var(--gold)"/>
+      <rect x="271" y="466" width="8" height="4" rx="1" fill="#e2553d" stroke="var(--map-ink)" stroke-width="1"/>
+      <rect x="281" y="466" width="7" height="4" rx="1" fill="#f2b441" stroke="var(--map-ink)" stroke-width="1"/>
+      <path d="M 267 395V403M 309 395V403" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <rect x="259" y="402" width="58" height="24" rx="2.5" fill="#fff6e3" stroke="var(--map-ink)" stroke-width="2.3"/>
+      <rect x="262.5" y="405.5" width="51" height="17" rx="1.5" fill="none" stroke="#e2553d" stroke-width="1.1"/>
+      <text x="288" y="418.5" text-anchor="middle" font-size="12.5" font-weight="900" letter-spacing=".05em" fill="var(--map-ink)" transform="rotate(180 288 414)">BOOKS</text>
+    </g>
+
+    <!-- postbox in a party hat -->
+    <g class="detail" data-detail="postbox" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="760" cy="641" r="42"/>
+      <ellipse cx="760" cy="680" rx="20" ry="5" fill="#0d2c3a" opacity=".2"/>
+      <rect x="746" y="669" width="28" height="9" rx="2" fill="#8d3a33" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="748" y="626" width="24" height="45" rx="5" fill="#d94b3f" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 748 634 C 748 611 772 611 772 634 Z" fill="#d94b3f" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 755 625v44" stroke="#f08c7f" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+      <rect x="752" y="640" width="16" height="4.5" rx="2" fill="#5c1c18" stroke="var(--map-ink)" stroke-width="1"/>
+      <rect x="753" y="651" width="14" height="11" rx="1.5" fill="#f7e4b8" stroke="var(--map-ink)" stroke-width="1.2"/>
+      <text x="760" y="658.6" text-anchor="middle" font-size="4.4" font-weight="900" letter-spacing=".04em" fill="var(--map-ink)">POST</text>
+      <path d="M 747 621 L 760 592 L 773 621 Z" fill="#f4c542" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 750.5 614 L 761 607.5M 754 619 L 768.5 611" stroke="#e2553d" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="760" cy="589" r="4.2" fill="#e2553d" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <path d="M 747 621 Q 740 626 742 635" fill="none" stroke="var(--map-ink)" stroke-width="1.2"/>
+      <g>
+        <rect x="735" y="602" width="5" height="3" rx="1" fill="#2f7e84" transform="rotate(-25 737 603)"/>
+        <rect x="781" y="599" width="5" height="3" rx="1" fill="#e2553d" transform="rotate(30 783 600)"/>
+        <circle cx="780" cy="616" r="2" fill="#f2b441"/>
+        <circle cx="738" cy="589" r="1.8" fill="#e2553d"/>
+        <circle cx="783" cy="585" r="1.6" fill="#2f7e84"/>
+      </g>
+    </g>
+
+    <!-- statue with traffic cone -->
+    <g class="detail" data-detail="statue" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="160" cy="271" r="46"/>
+      <ellipse cx="160" cy="302" rx="26" ry="5" fill="#0d2c3a" opacity=".2"/>
+      <rect x="140" y="289" width="40" height="12" rx="2" fill="#d8c9ae" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="145" y="276" width="30" height="14" rx="1.5" fill="#e9dcc4" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="151" y="291.5" width="18" height="6" rx="1" fill="#f3e4c8" stroke="var(--map-ink)" stroke-width="1"/>
+      <path d="M 152 277v-6M 161 277v-6" stroke="var(--map-ink)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 152 277v-6M 161 277v-6" stroke="#5f9088" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 151 251 Q 160 244 169 251 L 174 270 L 166 272 L 164 261 L 163 278 H 157 L 156 261 L 154 272 L 146 270 Z" fill="#5f9088" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 168 252 L 187 247 L 188 253 L 170 259 Z" fill="#5f9088" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="160" cy="244" r="8.2" fill="#6b9b92" stroke="var(--map-ink)" stroke-width="2"/>
+      <path d="M 160 244v6" stroke="var(--map-ink)" stroke-width="1.3" opacity=".5"/>
+      <path d="M 151 239 L 160 217 L 169 239 Z" fill="#f08a3a" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 155 231.5 H 165.5" stroke="#fff3dc" stroke-width="3"/>
+      <rect x="147.5" y="236.5" width="25" height="5" rx="2.2" fill="#f08a3a" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 187 247l4-1.5" stroke="var(--map-ink)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- inside-out umbrella -->
+    <g class="detail" data-detail="umbrella" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="852" cy="474" r="48"/>
+      <ellipse cx="852" cy="500" rx="40" ry="6" fill="#0d2c3a" opacity=".18"/>
+      <path d="M 821 469V495M 884 469V495" stroke="var(--map-ink)" stroke-width="3" stroke-linecap="round"/>
+      <rect x="820" y="470" width="64" height="20" fill="#3a6270" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 815 464 Q 852 437 889 464 L 885 472 H 819 Z" fill="#2f7e84" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 829 451 L 840 450 L 833 471 H 823 Z" fill="#f7ecd5" opacity=".92"/>
+      <path d="M 860 448 L 872 450 L 868 471 H 856 Z" fill="#f7ecd5" opacity=".92"/>
+      <path d="M 819 470 H 885" stroke="var(--gold)" stroke-width="2.2"/>
+      <rect x="821" y="432" width="62" height="13" rx="2" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <text x="852" y="441.3" text-anchor="middle" font-size="6.2" font-weight="900" letter-spacing=".08em" fill="var(--map-ink)">UMBRELLAS</text>
+      <rect x="820" y="486" width="64" height="13" rx="2" fill="#caa06c" stroke="var(--map-ink)" stroke-width="2"/>
+      <path d="M 823 492 H 881" stroke="var(--map-ink)" stroke-width="1.1" opacity=".4"/>
+      <!-- normal yellow umbrella -->
+      <path d="M 831 482V494" stroke="var(--map-ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 831 494q0 4-3.5 3.5" fill="none" stroke="var(--map-ink)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 816 481 Q 831 460 846 481 Z" fill="#f2b441" stroke="var(--map-ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 831 463V481M 823 472l4 9M 839 472l-4 9" fill="none" stroke="var(--map-ink)" stroke-width="1.1" opacity=".45"/>
+      <!-- inside-out coral umbrella -->
+      <path d="M 862 492V505" stroke="var(--map-ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M 862 505q0 5-4.5 4" fill="none" stroke="var(--map-ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 844 463 Q 862 456 880 463 Q 879 488 862 493 Q 845 488 844 463 Z" fill="#e2553d" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M 845 463 Q 853 469 862 462 Q 871 469 879 463" fill="none" stroke="#fbf2df" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M 862 490 L 846 464M 862 490V460M 862 490 L 878 464" fill="none" stroke="#fbf2df" stroke-width="1.3" opacity=".75"/>
+      <path d="M 886 451q9-5 16 0M 888 458q11-2 17 4" fill="none" stroke="var(--map-ink)" stroke-width="1.7" stroke-linecap="round" opacity=".65"/>
+      <path d="M 836 425q5-3 8-1q-3 4-8 1z" fill="#86ad77" stroke="var(--map-ink)" stroke-width="1"/>
+    </g>
+
+    <!-- ============ NIGHT EDITION ============ -->
+
+    <!-- old oak lantern -->
+    <g class="detail" data-detail="lantern" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="153" cy="160" r="52"/>
+      <ellipse cx="150" cy="202" rx="34" ry="7" fill="#0d2c3a" opacity=".18"/>
+      <path d="M 150 180 C 168 170 182 164 195 160" fill="none" stroke="#6e4a34" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 150 178 C 136 170 124 160 114 148" fill="none" stroke="#6e4a34" stroke-width="5" stroke-linecap="round"/>
+      <rect x="143" y="166" width="14" height="37" rx="4.5" fill="#7a543c" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <circle cx="120" cy="157" r="22" fill="#4d8768" stroke="var(--map-ink)" stroke-width="2"/>
+      <circle cx="181" cy="150" r="23" fill="#5b9571" stroke="var(--map-ink)" stroke-width="2"/>
+      <circle cx="154" cy="112" r="24" fill="#66a07a" stroke="var(--map-ink)" stroke-width="2"/>
+      <circle cx="150" cy="142" r="31" fill="#76ad82" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <g fill="none" stroke="#a9cf9f" stroke-width="3.4" stroke-linecap="round" opacity=".75">
+        <path d="M 138 134q8-7 17-3M 154 156q8-4 15 1M 174 142q6-2 11 3M 113 150q5-5 11-2"/>
+      </g>
+      <text x="150" y="202" text-anchor="middle" font-size="6.4" font-weight="900" letter-spacing=".12em" fill="#f8edd6" opacity=".85">OLD OAK</text>
+      <!-- lantern -->
+      <circle cx="195" cy="186" r="25" fill="url(#g-lantern)"/>
+      <path d="M 195 160V172" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 186 177q9-9 18 0" fill="none" stroke="var(--map-ink)" stroke-width="2" stroke-linecap="round"/>
+      <rect x="185" y="174" width="20" height="5" rx="1.5" fill="#8a5a3f" stroke="var(--map-ink)" stroke-width="1.7"/>
+      <rect x="187" y="179" width="16" height="19" rx="3" fill="#ffd05a" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="191" y="183" width="8" height="11" rx="2" fill="#fff6c9"/>
+      <rect x="184" y="197" width="22" height="5" rx="1.5" fill="#8a5a3f" stroke="var(--map-ink)" stroke-width="1.7"/>
+      <path d="M 195 180v17M 187 188h16" stroke="var(--map-ink)" stroke-width="1.1" opacity=".5"/>
+      <g stroke="#ffd05a" stroke-width="2" stroke-linecap="round" opacity=".9">
+        <path d="M 181 181l-5-3M 209 181l5-3M 180 192l-5 2M 210 192l5 2"/>
+      </g>
+    </g>
+
+    <!-- moon caught in the Grand Hotel weathervane -->
+    <g class="detail" data-detail="moon" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="884" cy="244" r="58"/>
+      <ellipse cx="884" cy="302" rx="46" ry="6" fill="#0d2c3a" opacity=".2"/>
+      <!-- weathervane and moon -->
+      <path d="M 884 208V187" stroke="var(--map-ink)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M 862 190H 912" stroke="var(--map-ink)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M 862 190l9-5v10z" fill="var(--gold)" stroke="var(--map-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M 884 184l-6 8h12z" fill="var(--map-ink)"/>
+      <path d="M 884 196q-13 0-16-10M 884 196q13 0 16-10" fill="none" stroke="var(--map-ink)" stroke-width="2" stroke-linecap="round"/>
+      <rect x="891" y="184" width="7" height="9" rx="2" fill="none" stroke="var(--map-ink)" stroke-width="2"/>
+      <path d="M 908 171 A 13 13 0 1 0 923 189 A 10.5 10.5 0 1 1 908 171 Z" fill="#f7c843" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <g fill="#f7c843" stroke="var(--map-ink)" stroke-width="1.2">
+        <path d="M 932 174l1.8 4 4 1.8-4 1.8-1.8 4-1.8-4-4-1.8 4-1.8z" fill="#ffe38a"/>
+        <path d="M 898 165l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#ffe38a"/>
+      </g>
+      <!-- hotel -->
+      <rect x="846" y="252" width="78" height="38" rx="1.5" fill="var(--map-wall)" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 842 252 L 855 224 H 913 L 928 252 Z" fill="#46657c" stroke="var(--map-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 855 224H 913" stroke="#7b9bb0" stroke-width="2" opacity=".6"/>
+      <rect class="map-window" x="860" y="233" width="8" height="10" rx="3" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect class="map-window" x="880" y="231" width="8" height="11" rx="3" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect class="map-window" x="900" y="233" width="8" height="10" rx="3" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="876" y="215" width="16" height="11" rx="1.5" fill="#46657c" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 872 216 L 884 203 L 896 216 Z" fill="#c4634d" stroke="var(--map-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+      <g fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.2">
+        <rect x="851" y="259" width="4" height="29" rx="1"/>
+        <rect x="866" y="259" width="4" height="29" rx="1"/>
+        <rect x="898" y="259" width="4" height="29" rx="1"/>
+        <rect x="913" y="259" width="4" height="29" rx="1"/>
+      </g>
+      <rect class="map-window" x="856" y="261" width="7" height="10" rx="1" stroke="var(--map-ink)" stroke-width="1.2"/>
+      <rect class="map-window" x="905" y="261" width="7" height="10" rx="1" stroke="var(--map-ink)" stroke-width="1.2"/>
+      <rect x="877" y="265" width="14" height="25" rx="2" fill="var(--map-tree3)" stroke="var(--map-ink)" stroke-width="1.6"/>
+      <path d="M 870 266 Q 884 256 898 266" fill="none" stroke="var(--coral)" stroke-width="4" stroke-linecap="round"/>
+      <rect x="855" y="282" width="58" height="10" rx="2" fill="#fbf2df" stroke="var(--map-ink)" stroke-width="1.2"/>
+      <text x="884" y="289.3" text-anchor="middle" font-size="6.1" font-weight="900" letter-spacing=".08em" fill="var(--map-ink)">GRAND HOTEL</text>
+    </g>
+
+    <!-- rubber duck in the bay -->
+    <g class="detail" data-detail="duck" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="500" cy="914" r="54"/>
+      <g fill="none" stroke="#eefaf5" stroke-linecap="round" opacity=".8">
+        <path d="M 456 931q16 9 34 5" stroke-width="3"/>
+        <path d="M 520 944q19 6 38-2" stroke-width="3"/>
+        <path d="M 466 950q24 10 50 4" stroke-width="2.4" opacity=".7"/>
+        <path d="M 448 910q-8-3-11-8M 552 906q9-2 13-8" stroke-width="2.2"/>
+      </g>
+      <g transform="rotate(-6 500 918)">
+        <ellipse cx="500" cy="927" rx="38" ry="20" fill="#0d2c3a" opacity=".2"/>
+        <path d="M 527 905 L 553 895 L 545 915 Z" fill="#ffd23f" stroke="var(--map-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <ellipse cx="499" cy="917" rx="39" ry="25" fill="#ffd23f" stroke="var(--map-ink)" stroke-width="2.6"/>
+        <path d="M 497 912 Q 512 900 534 906 Q 528 926 500 928 Q 490 922 497 912 Z" fill="#f5bf31" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="482" cy="888" r="19" fill="#ffdc62" stroke="var(--map-ink)" stroke-width="2.6"/>
+        <path d="M 466 889 Q 445 890 446 899 Q 457 904 467 898 Z" fill="#f08a3a" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 448 899 Q 457 908 466 899" fill="#e26f2d" stroke="var(--map-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="478" cy="885" r="3.3" fill="var(--map-ink)"/>
+        <circle cx="477" cy="884" r="1.1" fill="#fff"/>
+        <path d="M 488 874q6 3 8 8" fill="none" stroke="#fff3c4" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </g>
+
+    <!-- lighthouse beam over the town -->
+    <g class="detail" data-detail="lighthouse" role="button" tabindex="0" aria-label="Inspect map detail">
+      <circle class="hit" cx="80" cy="868" r="55"/>
+      <path d="M 80 829 L 206 786 L 214 838 Z" fill="url(#g-beam)" opacity=".95"/>
+      <path d="M 92 832 L 198 804" stroke="#ffe38a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 7" opacity=".85"/>
+      <ellipse cx="80" cy="889" rx="35" ry="12" fill="#90938a" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 53 888q10-7 20-2M 88 894q12-6 22 0M 57 896q8 4 16 2" fill="none" stroke="#68716c" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+      <ellipse cx="44" cy="899" rx="12" ry="6" fill="#9a9c93" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <ellipse cx="116" cy="893" rx="10" ry="5" fill="#9a9c93" stroke="var(--map-ink)" stroke-width="1.8"/>
+      <path d="M 65 880 L 70 846 H 90 L 95 880 Z" fill="#f6ead2" stroke="var(--map-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M 67.5 866 H 92.5 L 93.5 875 H 66.5 Z" fill="#e2553d"/>
+      <path d="M 68.5 858 H 91.5 L 92 862 H 68 Z" fill="#e2553d"/>
+      <path d="M 65 880 L 70 846 H 90 L 95 880" fill="none" stroke="var(--map-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="65" y="839" width="30" height="8" rx="2.5" fill="#263b48" stroke="var(--map-ink)" stroke-width="2"/>
+      <rect x="71" y="822" width="18" height="18" rx="3" fill="#ffe38a" stroke="var(--map-ink)" stroke-width="2.2"/>
+      <path d="M 80 822v18M 71 831h18" stroke="var(--map-ink)" stroke-width="1.3" opacity=".65"/>
+      <circle cx="80" cy="831" r="21" fill="url(#g-lantern)" opacity=".85"/>
+      <path d="M 67 823 L 80 806 L 93 823 Z" fill="#e2553d" stroke="var(--map-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="80" cy="805" r="2.8" fill="var(--gold)" stroke="var(--map-ink)" stroke-width="1.4"/>
+      <rect x="70" y="881" width="20" height="5" rx="1.5" fill="#263b48" stroke="var(--map-ink)" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- FX -->
+  <g id="fx-layer"></g>
+
+  <!-- NEATLINE -->
+  <g fill="none" pointer-events="none">
+    <rect x="10" y="10" width="980" height="980" rx="8" stroke="var(--map-ink)" stroke-width="2.4" opacity=".55"/>
+    <rect x="17" y="17" width="966" height="966" rx="5" stroke="var(--map-ink)" stroke-width="1" opacity=".4"/>
+    <path d="M 17 60V17h43M 940 17h43v43M 983 940v43h-43M 60 983H17v-43" stroke="var(--map-ink)" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+  </g>
+</svg>

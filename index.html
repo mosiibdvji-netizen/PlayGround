@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b3a">
+  <title>Detail Map — A Tiny-Detail Detective Game</title>
+  <meta name="description" content="Read the clues, scan Port Meridian's living map, and click the odd detail before the edition goes to press.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102b3a'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f2b441' stroke-width='4'/%3E%3Cpath d='M32 13l5 14 14 5-14 5-5 14-5-14-14-5 14-5z' fill='%23e2553d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app" data-period="dawn" data-state="intro">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 5"/><path d="M24 7l5.2 11.8L41 24l-11.8 5.2L24 41l-5.2-11.8L7 24l11.8-5.2z" fill="#e2553d" stroke="#f6ead2" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#f2b441"/></svg>
+        </span>
+        <div class="brand-copy">
+          <h1>Detail Map</h1>
+          <p>Port Meridian Field Office</p>
+        </div>
+      </div>
+
+      <ol class="case-track" id="caseTrack" aria-label="Editions"></ol>
+
+      <div class="hud">
+        <div class="hud-stat"><span>Score</span><b id="scoreValue">0</b></div>
+        <div class="hud-stat"><span>Time</span><b id="timeValue">0:00</b></div>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Mute sound" title="Mute sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4zm11.2-.6a4.2 4.2 0 010 6m2.2-8.4a7.4 7.4 0 010 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="How to play" title="How to play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9.6 9.3a2.5 2.5 0 114.1 1.9c-.9.7-1.6 1.2-1.6 2.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="board">
+      <aside class="dossier" aria-label="Case dossier">
+        <div class="dossier-head">
+          <div>
+            <p class="kicker" id="caseKicker">Edition 01 · Dawn</p>
+            <h2 id="caseTitle">The Dawn Edition</h2>
+          </div>
+          <span class="edition-stamp" id="caseStamp" aria-hidden="true">06:30</span>
+        </div>
+        <p class="brief" id="caseBrief"></p>
+        <div class="progress-row">
+          <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+          <span class="progress-label" id="foundLabel">0 of 4 details found</span>
+        </div>
+        <div class="clue-list" id="clueList" role="group" aria-label="Clues"></div>
+        <div class="mobile-clue-nav">
+          <button type="button" class="pager-btn" id="prevClue" aria-label="Previous clue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span id="mobileClueCount">Clue 1 of 4</span>
+          <button type="button" class="pager-btn" id="nextClue" aria-label="Next clue">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="desk-tip"><span aria-hidden="true">☞</span> Choose a clue, find its detail on the map, and click it. Wrong guesses cost 40 points.</p>
+      </aside>
+
+      <section class="map-stage" aria-label="Map">
+        <div class="map-frame" id="mapFrame">
+          <div class="map-host" id="mapHost" aria-live="off"></div>
+          <div class="map-loading" id="mapLoading">Unfolding the map…</div>
+          <div class="map-toast" id="mapToast" role="status" aria-live="polite"></div>
+          <div class="map-controls" role="group" aria-label="Map zoom controls">
+            <button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" id="zoomReset" aria-label="Reset map view" title="Reset map view">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="map-footer">
+          <button class="lens-btn" id="hintBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l4.5 4.5M10.5 7.5v6M7.5 10.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Spirit Lens</span>
+            <b id="hintCount">3</b>
+          </button>
+          <p class="gesture-tip">Drag to pan · Scroll or pinch to zoom</p>
+          <div class="streak-chip" id="streakChip" title="Find details in a row for bonus points">Streak <b id="streakValue">×0</b></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Intro -->
+    <div class="overlay is-open" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+      <div class="intro-card">
+        <div class="intro-art" aria-hidden="true">
+          <div class="intro-burst"></div>
+          <svg viewBox="0 0 300 300">
+            <circle cx="150" cy="150" r="118" fill="#f1e3c6" stroke="#18394b" stroke-width="2.5" stroke-dasharray="4 8"/>
+            <circle cx="150" cy="150" r="96" fill="#8ec7c5" stroke="#18394b" stroke-width="3"/>
+            <path d="M54 164c28-26 66-20 86-44 18-22 46-24 62-12 18-14 38-4 44 14v60c-32 20-70 26-112 12-30-10-58 2-80-30z" fill="#efdcb6" stroke="#18394b" stroke-width="3"/>
+            <path d="M70 156c28-14 54-8 74-22M128 198c22-24 50-28 78-18" fill="none" stroke="#c7a776" stroke-width="9" stroke-linecap="round"/>
+            <path d="M70 156c28-14 54-8 74-22M128 198c22-24 50-28 78-18" fill="none" stroke="#f8eed9" stroke-width="4" stroke-linecap="round"/>
+            <path d="M132 170l40-40" stroke="#18394b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M122 150l14 30 16-16z" fill="#e2553d" stroke="#18394b" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="186" cy="118" r="44" fill="rgba(255,255,255,.25)" stroke="#18394b" stroke-width="8"/>
+            <circle cx="186" cy="118" r="33" fill="rgba(255,255,255,.35)" stroke="#f2b441" stroke-width="4"/>
+            <path d="M104 88l9-18M202 212l16 14M80 112l-16-5" stroke="#e2553d" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="186" cy="118" r="12" fill="#f2b441" stroke="#18394b" stroke-width="3"/>
+            <path d="M186 96v-6M186 146v-6M164 118h-6M214 118h-6" stroke="#18394b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M236 226l8 16 17 4-15 9 2 18-14-10-17 6 6-17-9-15 18 1z" fill="#e2553d" stroke="#18394b" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="intro-copy">
+          <p class="kicker">Field Edition · Est. 1887</p>
+          <h1 id="introTitle">Detail Map</h1>
+          <p class="intro-lead">Port Meridian's official map is mostly honest. <em>Mostly.</em> Every edition, four tiny details slip out of place — and the presses cannot roll until you find them.</p>
+          <ul class="how-list">
+            <li><span>1</span><div><b>Read the clues</b><small>Each edition lists four odd details.</small></div></li>
+            <li><span>2</span><div><b>Scan the map</b><small>Pan, zoom, and inspect every corner.</small></div></li>
+            <li><span>3</span><div><b>Click the detail</b><small>Match it to a clue before the clock runs up your score.</small></div></li>
+          </ul>
+          <div class="intro-actions">
+            <button class="primary-btn" id="startBtn" type="button" disabled>
+              <span id="startLabel">Unfolding map…</span>
+            </button>
+            <p class="intro-meta"><b>3</b> editions · <b>12</b> details · <b>1</b> sharp eye</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help -->
+    <div class="overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+      <div class="sheet-card">
+        <button class="close-btn" id="helpClose" type="button" aria-label="Close help">×</button>
+        <p class="kicker">Field Manual</p>
+        <h2 id="helpTitle">How to read a Detail Map</h2>
+        <div class="manual-grid">
+          <div><b>Spot the odd detail</b><p>Every clue describes something that does not belong. Click the matching picture directly on the map.</p></div>
+          <div><b>Score &amp; streak</b><p>A correct find is worth 200 points, plus 25 for each link in your streak (up to +75). A wrong click costs 40 and resets the streak.</p></div>
+          <div><b>Spirit Lens</b><p>Stuck? The lens circles the rough area of your selected clue for a few seconds. It costs 75 points, and you get three per edition.</p></div>
+          <div><b>Beat the clock</b><p>Finishing quickly earns a time bonus, and every unused lens adds 40 points. Three editions make one complete run.</p></div>
+        </div>
+        <div class="manual-foot">
+          <button class="ghost-btn" id="restartLink" type="button">Restart investigation</button>
+          <button class="primary-btn small" id="helpDone" type="button">Back to the map</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div class="sheet-card result-card">
+        <div class="result-stamp" id="resultStamp" aria-hidden="true">Closed</div>
+        <p class="kicker" id="resultKicker">Edition 01 complete</p>
+        <h2 id="resultTitle">Case closed!</h2>
+        <p class="result-sub" id="resultSub"></p>
+        <div class="result-stats" id="resultStats"></div>
+        <div class="result-actions">
+          <button class="primary-btn" id="resultPrimary" type="button">Next edition</button>
+          <button class="ghost-btn" id="resultSecondary" type="button" hidden>Keep exploring</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  </div>
+
+  <noscript><p style="padding:2rem;color:#f6ead2;text-align:center">Detail Map needs JavaScript enabled to run.</p></noscript>
+  <script src="game.js" defer></script>
+</body>
+</html>
